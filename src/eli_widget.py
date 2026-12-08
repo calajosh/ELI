@@ -1,7 +1,6 @@
 # eli_widget.py - [4] Interactive (Colab Widget)
-# Run this cell in Colab after eli_core + eli_eval
-from eli_core import classify
-from eli_eval import run_all_ui  # noqa - ensures helpers loaded
+# Updated to Paagi 2: from src.eli_core import ...
+from src.eli_core import classify
 
 def show_widget():
     import ipywidgets as widgets
@@ -28,6 +27,3 @@ def show_widget():
             display(HTML(f"<div style='font-family:Arial,sans-serif;background:white;border:1px solid #e5e7eb;border-radius:8px;padding:16px'><div style='font-size:18px'><b>{s}</b></div><div style='margin:8px 0'>{label_badge(r['label'])}</div><div><b>Gloss:</b><br>{gloss_html(r['gloss'])}</div><div style='margin-top:10px;color:#4b5563;font-size:13px'>Scores: {r['scores']}<br>Cebuano: {r['evidence']['cebuano']} | Linawis: {r['evidence']['distinctive_layague']}</div></div>"))
     check_btn.on_click(on_click)
     display(sentence_box, check_btn, out)
-
-# In Colab, just call show_widget() in the cell
-# show_widget()
