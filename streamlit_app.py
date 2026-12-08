@@ -18,7 +18,7 @@ st.markdown("""
   .block-container {
     width: 100% !important;
     max-width: 820px !important;
-    padding-top: 24px !important;
+    padding-top: 72px !important;
     padding-left: 16px !important;
     padding-right: 16px !important;
     margin-left: auto !important;
@@ -27,17 +27,18 @@ st.markdown("""
 
   /* Header */
   .hero-eyebrow {
-    font-size: clamp(48px, 13vw, 96px) !important;
+    font-size: clamp(44px, 12vw, 88px) !important;
     font-weight: 900 !important;
-    letter-spacing: -1px !important;
+    letter-spacing: 0px !important;
     color: #111111 !important;
     text-align: center !important;
-    line-height: 1.2 !important;
-    padding-top: 10px !important;
-    padding-bottom: 4px !important;
+    line-height: 1.3 !important;
+    padding-top: 16px !important;
+    padding-bottom: 8px !important;
     margin: 0 !important;
     overflow: visible !important;
     display: block !important;
+    width: 100% !important;
   }
   .hero-eyebrow span { color: #0F766E !important; }
   .hero-tagline {
@@ -66,25 +67,30 @@ st.markdown("""
     margin-top: 12px !important;
   }
 
-  /* Input */
-  [data-testid="stTextInput"] input {
+  /* Input - multiline */
+  [data-testid="stTextArea"] textarea {
     background-color: #F7F7F7 !important;
     color: #111111 !important;
     border: 1.5px solid #E5E5E5 !important;
     border-radius: 24px !important;
     font-size: clamp(16px, 3.5vw, 20px) !important;
-    padding: 14px 20px !important;
-    height: clamp(56px, 10vw, 68px) !important;
+    line-height: 1.6 !important;
+    padding: 18px 20px !important;
+    min-height: 76px !important;
     width: 100% !important;
+    resize: none !important;
+    overflow-y: auto !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
   }
-  [data-testid="stTextInput"] input:focus {
+  [data-testid="stTextArea"] textarea:focus {
     background-color: #FFFFFF !important;
     border-color: #0F766E !important;
     box-shadow: 0 0 0 3px rgba(15,118,110,0.12) !important;
     outline: none !important;
   }
-  [data-testid="stTextInput"] input::placeholder { color: #999999 !important; }
-  [data-testid="stTextInput"] label { display: none !important; }
+  [data-testid="stTextArea"] textarea::placeholder { color: #999999 !important; }
+  [data-testid="stTextArea"] label { display: none !important; }
 
   /* Primary button */
   [data-testid="stButton"] button[kind="primary"] {
@@ -124,6 +130,7 @@ st.markdown("""
     margin-top: 8px !important;
     font-weight: 500 !important;
     word-wrap: break-word;
+    white-space: pre-wrap !important;
   }
   .result-gloss {
     font-size: clamp(16px, 3.5vw, 20px) !important;
@@ -179,7 +186,7 @@ st.markdown("""
   /* Breakpoints */
   @media (max-width: 600px) {
     .block-container {
-      padding-top: 16px !important;
+      padding-top: 64px !important;
       padding-left: 12px !important;
       padding-right: 12px !important;
     }
@@ -192,7 +199,7 @@ st.markdown("""
     .block-container { max-width: 720px !important; }
   }
   @media (min-width: 1025px) {
-    .block-container { max-width: 820px !important; padding-top: 40px !important; }
+    .block-container { max-width: 820px !important; padding-top: 72px !important; }
   }
 </style>
 """, unsafe_allow_html=True)
@@ -279,12 +286,13 @@ st.markdown('<div class="hero-title">What language<br>is this?</div>', unsafe_al
 st.markdown('<div class="hero-subtitle">Type a Linawis or Cebuano sentence.<br>ELI will identify it and show the dictionary gloss.</div>', unsafe_allow_html=True)
 st.markdown("<br>", unsafe_allow_html=True)
 
-# Input
-user_text = st.text_input(
+# Input - multiline, wraps on long sentences
+user_text = st.text_area(
     "Enter a sentence",
     placeholder="Pananglitan: Hain ka?",
     key="eli_input",
-    label_visibility="collapsed"
+    label_visibility="collapsed",
+    height=76,
 )
 
 # Primary action
