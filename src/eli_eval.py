@@ -1,6 +1,7 @@
 # eli_eval.py - [2] + [3] Text + UI Tables
-# Run: python eli_eval.py  (in Colab, run this cell after eli_core)
-from eli_core import classify, tests_linawis, tests_cebuano, tests_mixed
+# Run: python -m src.eli_eval  OR  python eli_eval.py (if in src/)
+# Updated to Paagi 2: from src.eli_core import ...
+from src.eli_core import classify, tests_linawis, tests_cebuano, tests_mixed
 
 def run_set(name, sentences, expected):
     print(f"\n=== {name} (expected: {expected}) ===")
@@ -20,7 +21,6 @@ def run_all_text():
     print(f"\nOVERALL: {c1+c2+c3}/24 Correct")
     return c1+c2+c3
 
-# [3] UI Tables - only works in Colab / Jupyter
 def run_all_ui():
     from IPython.display import display, HTML
     COLORS = {"LINAWIS": "#1d4ed8", "LIKELY LINAWIS": "#60a5fa", "CEBUANO": "#15803d", "MIXED": "#ea580c", "UNCERTAIN": "#6b7280"}
