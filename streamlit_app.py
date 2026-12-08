@@ -1,6 +1,7 @@
 import re
 import streamlit as st
 
+# Page config
 st.set_page_config(
     page_title="ELI — Escala Linawis Identifier",
     page_icon="ELI",
@@ -8,9 +9,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# ============================================================
-# GENERATIVE AI LOOK + RESPONSIVE ANY DEVICE
-# ============================================================
+# Global styles
 st.markdown("""
 <style>
   :root { color-scheme: light; }
@@ -26,25 +25,29 @@ st.markdown("""
     margin-right: auto !important;
   }
 
-  /* BIG ELI */
+  /* Header */
   .hero-eyebrow {
-    font-size: clamp(56px, 14vw, 110px) !important;
+    font-size: clamp(48px, 13vw, 96px) !important;
     font-weight: 900 !important;
-    letter-spacing: -3px !important;
+    letter-spacing: -1px !important;
     color: #111111 !important;
     text-align: center !important;
-    line-height: 0.95 !important;
+    line-height: 1.2 !important;
+    padding-top: 10px !important;
+    padding-bottom: 4px !important;
     margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
   }
   .hero-eyebrow span { color: #0F766E !important; }
   .hero-tagline {
-    font-size: clamp(13px, 2.5vw, 15px) !important;
+    font-size: clamp(12px, 2.5vw, 14px) !important;
     font-weight: 700 !important;
-    letter-spacing: 3px !important;
+    letter-spacing: 2.5px !important;
     color: #0F766E !important;
     text-align: center !important;
     text-transform: uppercase !important;
-    margin-top: 10px !important;
+    margin-top: 6px !important;
   }
   .hero-title {
     font-size: clamp(32px, 7vw, 56px) !important;
@@ -63,7 +66,7 @@ st.markdown("""
     margin-top: 12px !important;
   }
 
-  /* BIG INPUT */
+  /* Input */
   [data-testid="stTextInput"] input {
     background-color: #F7F7F7 !important;
     color: #111111 !important;
@@ -83,7 +86,7 @@ st.markdown("""
   [data-testid="stTextInput"] input::placeholder { color: #999999 !important; }
   [data-testid="stTextInput"] label { display: none !important; }
 
-  /* Identify - black pill, green on hover */
+  /* Primary button */
   [data-testid="stButton"] button[kind="primary"] {
     background-color: #111111 !important;
     color: #FFFFFF !important;
@@ -100,7 +103,7 @@ st.markdown("""
     background-color: #0F766E !important;
   }
 
-  /* RESULT */
+  /* Result card */
   .result-card {
     background-color: #F7F7F7;
     border-radius: 20px;
@@ -136,7 +139,7 @@ st.markdown("""
     padding-top: 12px !important;
   }
 
-  /* SUGGESTIONS */
+  /* Examples */
   .section-hint {
     font-size: clamp(14px, 3vw, 16px) !important;
     color: #888888 !important;
@@ -162,6 +165,7 @@ st.markdown("""
     color: #0F766E !important;
   }
 
+  /* Footer */
   .footer {
     font-size: clamp(12px, 3vw, 14px);
     color: #999999;
@@ -172,6 +176,7 @@ st.markdown("""
     line-height: 1.6;
   }
 
+  /* Breakpoints */
   @media (max-width: 600px) {
     .block-container {
       padding-top: 16px !important;
@@ -192,9 +197,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ============================================================
-# ELI CORE
-# ============================================================
+# Lexicon
 LINAWIS_WORDS = {
     "ara", "nanu", "mina", "hain", "diin", "dira", "diri", "didto",
     "bwas", "kakyop", "sara", "kalina", "amini", "akon", "amon", "imo",
@@ -258,26 +261,25 @@ def build_gloss(text):
         parts.append(f"<b>{t}</b>: {meaning}")
     return "<br>".join(parts)
 
+# Callback for example buttons
 def pick_example(ex):
     st.session_state["eli_input"] = ex
     st.session_state["just_clicked"] = True
 
-# ============================================================
-# UI
-# ============================================================
+# Session state init
 if "eli_input" not in st.session_state:
     st.session_state["eli_input"] = ""
 if "just_clicked" not in st.session_state:
     st.session_state["just_clicked"] = False
 
-# HERO - BIG ELI
+# Header
 st.markdown('<div class="hero-eyebrow">EL<span>I</span></div>', unsafe_allow_html=True)
 st.markdown('<div class="hero-tagline">Escala Linawis Identifier</div>', unsafe_allow_html=True)
 st.markdown('<div class="hero-title">What language<br>is this?</div>', unsafe_allow_html=True)
 st.markdown('<div class="hero-subtitle">Type a Linawis or Cebuano sentence.<br>ELI will identify it and show the dictionary gloss.</div>', unsafe_allow_html=True)
 st.markdown("<br>", unsafe_allow_html=True)
 
-# INPUT
+# Input
 user_text = st.text_input(
     "Enter a sentence",
     placeholder="Pananglitan: Hain ka?",
@@ -285,12 +287,12 @@ user_text = st.text_input(
     label_visibility="collapsed"
 )
 
-# Identify - centered
+# Primary action
 c1, c2, c3 = st.columns([1, 2, 1])
 with c2:
     analyze = st.button("Identify", type="primary", use_container_width=True)
 
-# RESULT - above suggestions
+# Result
 result_slot = st.empty()
 if user_text.strip() and (analyze or st.session_state.get("just_clicked")):
     label, scores, evidence = classify(user_text)
@@ -309,7 +311,7 @@ if user_text.strip() and (analyze or st.session_state.get("just_clicked")):
             st.write("Evidence:", evidence)
     st.session_state["just_clicked"] = False
 
-# EXAMPLES - COLLAPSIBLE
+# Examples
 with st.expander("Try an example  •  24 examples", expanded=False):
     st.markdown('<p class="section-hint">Tap one — result will appear above.</p>', unsafe_allow_html=True)
     examples = [
@@ -328,7 +330,7 @@ with st.expander("Try an example  •  24 examples", expanded=False):
         with col:
             st.button(ex, key=f"ex_{i}", on_click=pick_example, args=(ex,), use_container_width=True)
 
-# SOURCES - COMPLETE CITATION, COLLAPSIBLE
+# References
 with st.expander("Sources & References"):
     st.markdown("""
     **How ELI decides**
@@ -376,5 +378,5 @@ with st.expander("Sources & References"):
     Result: 24 / 24 Correct on this curated test set.
     """)
 
-# FOOTER
+# Footer
 st.markdown('<div class="footer">ELI — Escala Linawis Identifier • NLU Project<br>Built by Joshua Escala • UP Cebu • MS Computer Science Student<br>Rule-based system. Gloss only, not full translation.</div>', unsafe_allow_html=True)
