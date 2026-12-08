@@ -1,7 +1,7 @@
 # app.py - [5] Gradio - Separate Browser UI for ELI
-# Run: python app.py  (or in Colab: run this cell last)
+# Updated to Paagi 2: from src.eli_core import ...
 # Built by Joshua Escala - UP Cebu - MS Computer Science Student
-from eli_core import classify
+from src.eli_core import classify
 
 LINK_AMO_LAT = "https://saliksik.upd.edu.ph/journals/AR-26/article/kQrfh8X2V3035A_XW3VLK3DZb7UbjL2bz88ZlIThOBliqNge"
 LINK_AMINI = "https://linguistics.upd.edu.ph/wp-content/uploads/2024/07/11-A-Grammatical-Sketch-of-the-Bantayanon-Variety-of-Madridejos.pdf"
