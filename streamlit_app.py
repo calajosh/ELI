@@ -9,85 +9,195 @@ st.set_page_config(
 )
 
 # ============================================================
-# MINIMALIST PROFESSIONAL - LIGHT MODE
+# RESPONSIVE - ANY DEVICE: Phone / Tablet / PC
 # ============================================================
 st.markdown("""
 <style>
   :root { color-scheme: light; }
-  .stApp { background-color: #FFFFFF !important; color: #1A1A1A !important; }
-  [data-testid="stHeader"], [data-testid="stToolbar"] { background-color: #FFFFFF !important; }
+  .stApp { background-color: #FFFFFF !important; }
+
+  /* Container - fluid: phone = full width, PC = max 820px centered */
   .block-container {
-    max-width: 1100px !important;
-    padding-top: 32px !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
+    width: 100% !important;
+    max-width: 820px !important;
+    padding-top: 24px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
   }
-  h1, h2, h3, p, label, span, div {
-    color: #1A1A1A !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+
+  /* HERO - clamp = auto-resize sa bisan unsa nga screen */
+  .hero-eyebrow {
+    font-size: clamp(12px, 2.5vw, 14px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #0F766E;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 10px;
   }
-  .subtitle { color: #666666 !important; font-size: 15px !important; margin-top: -8px !important; }
+  .hero-title {
+    font-size: clamp(36px, 8vw, 64px) !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    text-align: center !important;
+    line-height: 1.05 !important;
+    letter-spacing: -1.5px !important;
+    margin: 0 !important;
+  }
+  .hero-subtitle {
+    font-size: clamp(16px, 3.5vw, 22px) !important;
+    color: #555555 !important;
+    text-align: center !important;
+    line-height: 1.5 !important;
+    margin-top: 14px !important;
+  }
+
+  /* INPUT - dako pero responsive */
   [data-testid="stTextInput"] input {
-    background-color: #FFFFFF !important;
-    color: #1A1A1A !important;
-    border: 1px solid #D9D9D9 !important;
-    border-radius: 8px !important;
-    font-size: 16px !important;
-    padding: 12px 14px !important;
+    background-color: #F7F7F7 !important;
+    color: #111111 !important;
+    border: 1.5px solid #E5E5E5 !important;
+    border-radius: 24px !important;
+    font-size: clamp(16px, 3.5vw, 20px) !important;
+    padding: 14px 20px !important;
+    height: clamp(56px, 10vw, 68px) !important;
+    width: 100% !important;
   }
   [data-testid="stTextInput"] input:focus {
+    background-color: #FFFFFF !important;
     border-color: #0F766E !important;
-    box-shadow: 0 0 0 1px #0F766E !important;
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.12) !important;
     outline: none !important;
   }
-  /* ONLY Identify is green */
+  [data-testid="stTextInput"] input::placeholder {
+    color: #999999 !important;
+  }
+  [data-testid="stTextInput"] label { display: none !important; }
+
+  /* Identify - full width sa phone, pill sa PC */
   [data-testid="stButton"] button[kind="primary"] {
-    background-color: #0F766E !important;
+    background-color: #111111 !important;
     color: #FFFFFF !important;
     border: none !important;
-    border-radius: 8px !important;
-    font-size: 15px !important;
+    border-radius: 999px !important;
+    font-size: clamp(16px, 3.5vw, 18px) !important;
     font-weight: 600 !important;
-    padding: 10px 24px !important;
-    width: auto !important;
-    min-width: 140px !important;
+    padding: 14px 28px !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    touch-action: manipulation !important;
   }
   [data-testid="stButton"] button[kind="primary"]:hover {
-    background-color: #0B5E56 !important;
-    color: #FFFFFF !important;
+    background-color: #0F766E !important;
   }
-  /* Suggestions - minimalist white / gray */
+
+  /* RESULT - chat bubble, big fonts, responsive */
+  .result-card {
+    background-color: #F7F7F7;
+    border-radius: 20px;
+    padding: clamp(18px, 4vw, 28px);
+    margin: 8px 0 24px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .result-label {
+    font-size: clamp(28px, 7vw, 40px) !important;
+    font-weight: 800 !important;
+    color: #0F766E !important;
+    margin: 0 !important;
+  }
+  .result-input {
+    font-size: clamp(18px, 4vw, 22px) !important;
+    color: #111111 !important;
+    margin-top: 8px !important;
+    font-weight: 500 !important;
+    word-wrap: break-word;
+  }
+  .result-gloss {
+    font-size: clamp(16px, 3.5vw, 20px) !important;
+    line-height: 1.7 !important;
+    margin-top: 14px !important;
+    color: #333333 !important;
+  }
+  .result-evidence {
+    font-size: clamp(13px, 3vw, 16px) !important;
+    color: #777777 !important;
+    margin-top: 14px !important;
+    border-top: 1px solid #E5E5E5 !important;
+    padding-top: 12px !important;
+  }
+
+  /* SUGGESTIONS */
+  .section-title {
+    font-size: clamp(18px, 4vw, 20px) !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+    text-align: center !important;
+  }
+  .section-hint {
+    font-size: clamp(14px, 3vw, 16px) !important;
+    color: #888888 !important;
+    text-align: center !important;
+    margin-bottom: 14px !important;
+  }
   [data-testid="stButton"] button[key^="ex_"] {
     background-color: #FFFFFF !important;
-    color: #1A1A1A !important;
+    color: #333333 !important;
     border: 1px solid #E5E5E5 !important;
-    border-radius: 8px !important;
-    font-size: 14px !important;
-    font-weight: 400 !important;
-    padding: 8px 12px !important;
+    border-radius: 999px !important;
+    font-size: clamp(14px, 3vw, 16px) !important;
+    font-weight: 500 !important;
+    padding: 10px 14px !important;
     width: 100% !important;
-    text-align: left !important;
-    box-shadow: none !important;
+    min-height: 44px !important;
+    touch-action: manipulation !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
   }
   [data-testid="stButton"] button[key^="ex_"]:hover {
-    background-color: #F5F5F5 !important;
-    color: #1A1A1A !important;
-    border-color: #D9D9D9 !important;
+    border-color: #0F766E !important;
+    color: #0F766E !important;
   }
-  .result-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E5E5E5;
-    border-left: 4px solid #0F766E;
-    border-radius: 8px;
-    padding: 20px 22px;
-    margin: 16px 0;
+
+  .footer {
+    font-size: clamp(12px, 3vw, 14px);
+    color: #999999;
+    text-align: center;
+    margin-top: 32px;
+    border-top: 1px solid #F0F0F0;
+    padding-top: 18px;
+    line-height: 1.6;
   }
-  .result-label { font-size: 28px; font-weight: 700; color: #0F766E; margin: 0; letter-spacing: -0.5px; }
-  .result-gloss { font-size: 15px; line-height: 1.7; margin-top: 12px; color: #333333; }
-  .result-evidence { font-size: 13px; color: #888888; margin-top: 12px; border-top: 1px solid #F0F0F0; padding-top: 10px; }
-  .section-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-  .section-hint { font-size: 13px; color: #888888; margin-bottom: 12px; }
-  .footer { font-size: 12px; color: #999999; text-align: center; margin-top: 32px; border-top: 1px solid #F0F0F0; padding-top: 16px; }
+
+  /* PHONE: < 600px - mas dako nga tap targets, mas gamay nga padding */
+  @media (max-width: 600px) {
+    .block-container {
+      padding-top: 16px !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+    [data-testid="stButton"] button[key^="ex_"] {
+      padding: 12px 10px !important;
+      min-height: 48px !important;
+    }
+  }
+
+  /* TABLET: 601px - 1024px */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .block-container {
+      max-width: 720px !important;
+    }
+  }
+
+  /* PC: > 1024px - centered, lapad */
+  @media (min-width: 1025px) {
+    .block-container {
+      max-width: 820px !important;
+      padding-top: 40px !important;
+    }
+  }
 </style>
 """, unsafe_allow_html=True)
 
@@ -157,10 +267,6 @@ def build_gloss(text):
         parts.append(f"<b>{t}</b>: {meaning}")
     return "<br>".join(parts)
 
-# ============================================================
-# CALLBACK - FIX FOR StreamlitWidgetAlreadyInstantiatedError
-# Kini ra ang pwede mo-usab sa textbox, dili ang if st.button:
-# ============================================================
 def pick_example(ex):
     st.session_state["eli_input"] = ex
     st.session_state["just_clicked"] = True
@@ -173,63 +279,67 @@ if "eli_input" not in st.session_state:
 if "just_clicked" not in st.session_state:
     st.session_state["just_clicked"] = False
 
-st.markdown("## ELI")
-st.markdown('<p class="subtitle">Escala Linawis Identifier — Linawis / Cebuano Language Identifier + Dictionary Gloss<br>Rule-based system. Gloss only, not full translation.</p>', unsafe_allow_html=True)
-st.divider()
+st.markdown('<div class="hero-eyebrow">Escala Linawis Identifier</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-title">What language<br>is this?</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-subtitle">Type a Linawis or Cebuano sentence.<br>ELI will identify it and show the dictionary gloss.</div>', unsafe_allow_html=True)
+st.markdown("<br>", unsafe_allow_html=True)
 
-left, right = st.columns([2, 1], gap="large")
+user_text = st.text_input(
+    "Enter a sentence",
+    placeholder="Pananglitan: Hain ka?",
+    key="eli_input",
+    label_visibility="collapsed"
+)
 
-# ---------- LEFT: Input + Result ----------
-with left:
-    user_text = st.text_input(
-        "Enter a sentence",
-        placeholder="Pananglitan: Hain ka?",
-        key="eli_input"
-    )
-    analyze = st.button("Identify", type="primary")
+# Identify - full width sa phone, centered pill sa PC (via columns)
+# Sa phone, ang columns mo-stack, mao nga full width gihapon - okay ra
+c1, c2, c3 = st.columns([1, 2, 1])
+with c2:
+    analyze = st.button("Identify", type="primary", use_container_width=True)
 
-    result_slot = st.empty()
+result_slot = st.empty()
+if user_text.strip() and (analyze or st.session_state.get("just_clicked")):
+    label, scores, evidence = classify(user_text)
+    gloss = build_gloss(user_text)
+    with result_slot.container():
+        st.markdown(f"""
+        <div class="result-card">
+          <p class="result-label">{label}</p>
+          <p class="result-input">{user_text}</p>
+          <div class="result-gloss">{gloss}</div>
+          <div class="result-evidence">Scores: {scores}<br>Evidence: {evidence}</div>
+        </div>
+        """, unsafe_allow_html=True)
+        with st.expander("See scores + evidence"):
+            st.write("Scores:", scores)
+            st.write("Evidence:", evidence)
+    st.session_state["just_clicked"] = False
 
-    if user_text.strip() and (analyze or st.session_state.get("just_clicked")):
-        label, scores, evidence = classify(user_text)
-        gloss = build_gloss(user_text)
-        with result_slot.container():
-            st.markdown(f"""
-            <div class="result-card">
-              <p class="result-label">{label}</p>
-              <p><b>{user_text}</b></p>
-              <div class="result-gloss">{gloss}</div>
-              <div class="result-evidence">Scores: {scores}<br>Evidence: {evidence}</div>
-            </div>
-            """, unsafe_allow_html=True)
-            with st.expander("See scores + evidence"):
-                st.write("Scores:", scores)
-                st.write("Evidence:", evidence)
-        st.session_state["just_clicked"] = False
+st.markdown('<p class="section-title">Try an example</p>', unsafe_allow_html=True)
+st.markdown('<p class="section-hint">Tap one — result will appear above.</p>', unsafe_allow_html=True)
 
-    st.markdown('<div class="footer">ELI — Escala Linawis Identifier • NLU Project<br>Built by Joshua Escala • UP Cebu • MS Computer Science Student</div>', unsafe_allow_html=True)
-    with st.expander("Sources"):
-        st.markdown("""
-        - Baran (2024) Amo Lat — [View PDF](https://saliksik.upd.edu.ph/journals/AR-26/article/kQrfh8X2V3035A_XW3VLK3DZb7UbjL2bz88ZlIThOBliqNge)
-        - Baran (2023) Amini ang Linawis — [View PDF](https://linguistics.upd.edu.ph/wp-content/uploads/2024/07/11-A-Grammatical-Sketch-of-the-Bantayanon-Variety-of-Madridejos.pdf)
-        - Layague (2016) Bantayanon-English nga Diksyonaryo — [View PDF](https://bantayanon.ph/documents/Layague-2016-Bantayanon-English-nga-Diksyonaryo.pdf)
-        """)
+examples = [
+    "Hain ka?", "Nanu mina?", "Diin ka?", "Bwas na lang",
+    "Kakyop pa ko didto", "Sara na ta moadto", "Kalina pa ko diri",
+    "Amini na lang", "Akon na ini", "Budlay kaayo",
+    "Unsa na?", "Asa ka?", "Ugma na lang", "Gahapon pa ko didto",
+    "Karon na ta moadto", "Ganina pa ko dinhi", "Ani na lang",
+    "Akoa na ni", "Kapoy kaayo", "Naa ka diha?",
+    "Kakapoy man nakon", "Kabudlay man ani",
+    "Hain kaman karon?", "Nanu man ka diha?",
+]
 
-# ---------- RIGHT: Examples ----------
-with right:
-    st.markdown('<p class="section-title">Try an example</p>', unsafe_allow_html=True)
-    st.markdown('<p class="section-hint">Tap one — result will appear on the left (PC) / above (phone).</p>', unsafe_allow_html=True)
+# Responsive grid: Streamlit columns mo-stack sa phone automatic
+cols = st.columns(3)
+for i, ex in enumerate(examples):
+    col = cols[i % 3]
+    with col:
+        st.button(ex, key=f"ex_{i}", on_click=pick_example, args=(ex,), use_container_width=True)
 
-    examples = [
-        "Hain ka?", "Nanu mina?", "Diin ka?", "Bwas na lang",
-        "Kakyop pa ko didto", "Sara na ta moadto", "Kalina pa ko diri",
-        "Amini na lang", "Akon na ini", "Budlay kaayo",
-        "Unsa na?", "Asa ka?", "Ugma na lang", "Gahapon pa ko didto",
-        "Karon na ta moadto", "Ganina pa ko dinhi", "Ani na lang",
-        "Akoa na ni", "Kapoy kaayo", "Naa ka diha?",
-        "Kakapoy man nakon", "Kabudlay man ani",
-        "Hain kaman karon?", "Nanu man ka diha?",
-    ]
-    for i, ex in enumerate(examples):
-        # KEY FIX: on_click callback, walay direct assignment sa session_state dinhi
-        st.button(ex, key=f"ex_{i}", on_click=pick_example, args=(ex,))
+st.markdown('<div class="footer">ELI — Escala Linawis Identifier • NLU Project<br>Built by Joshua Escala • UP Cebu • MS Computer Science Student<br>Rule-based system. Gloss only, not full translation.</div>', unsafe_allow_html=True)
+with st.expander("Sources"):
+    st.markdown("""
+    - Baran (2024) Amo Lat — [View PDF](https://saliksik.upd.edu.ph/journals/AR-26/article/kQrfh8X2V3035A_XW3VLK3DZb7UbjL2bz88ZlIThOBliqNge)
+    - Baran (2023) Amini ang Linawis — [View PDF](https://linguistics.upd.edu.ph/wp-content/uploads/2024/07/11-A-Grammatical-Sketch-of-the-Bantayanon-Variety-of-Madridejos.pdf)
+    - Layague (2016) Bantayanon-English nga Diksyonaryo — [View PDF](https://bantayanon.ph/documents/Layague-2016-Bantayanon-English-nga-Diksyonaryo.pdf)
+    """)
